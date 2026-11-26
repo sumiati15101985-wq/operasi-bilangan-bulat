@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<!-- Tingkat keabstrakan: SEMI-ABSTRAK (model garis bilangan, diagram, contoh bertahap) -->
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operasi Bilangan Rasional - Matematika MTs Kelas 7</title>
+<style>
+  :root{--teks:#0b1b33;--latar:#ffffff;--kartu:#f2f6fc;--utama:#0b3d91;--aksen:#b3470a;--hijau:#0a6b2d;--garis:#0b1b33}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Verdana,Arial,sans-serif;font-size:19px;line-height:1.6;color:var(--teks);background:var(--latar)}
+  header{background:var(--utama);color:#fff;padding:20px 16px}
+  h1{margin:0 0 6px;font-size:1.6rem;line-height:1.3}
+  h2{font-size:1.3rem;margin:0 0 10px;color:var(--utama)}
+  main{max-width:760px;margin:0 auto;padding:12px}
+  section{background:var(--kartu);border:3px solid var(--garis);border-radius:14px;padding:16px;margin:16px 0}
+  ul{padding-left:22px;margin:6px 0}
+  button{font:inherit;font-weight:bold;min-height:52px;padding:10px 20px;margin:6px 6px 6px 0;border:3px solid var(--utama);border-radius:12px;background:var(--utama);color:#fff;cursor:pointer}
+  button.putih{background:#fff;color:var(--utama)}
+  button.aktif{background:var(--aksen);border-color:var(--aksen);color:#fff}
+  button:disabled{opacity:.4;cursor:not-allowed}
+  button:focus-visible,input:focus-visible,summary:focus-visible{outline:4px solid #ffb703;outline-offset:2px}
+  .kotak{background:#fff;border:3px solid var(--garis);border-radius:12px;padding:14px;margin:10px 0}
+  .tanya{font-size:1.15rem;font-weight:bold}
+  .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 4px;line-height:1.15;font-weight:bold}
+  .frac span:first-child{border-bottom:3px solid currentColor;padding:0 6px}
+  .frac span:last-child{padding:0 6px}
+  .baris{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+  .kontrol{margin:10px 0}
+  .kontrol label{display:block;font-weight:bold}
+  input[type=range]{width:100%;height:44px;accent-color:var(--utama)}
+  svg{width:100%;height:auto;background:#fff;border:3px solid var(--garis);border-radius:12px}
+  .hasil{font-size:1.25rem;font-weight:bold;color:var(--hijau)}
+  details{background:#fff;border:3px solid var(--garis);border-radius:12px;padding:10px 14px;margin:10px 0}
+  summary{font-weight:bold;cursor:pointer;min-height:44px}
+  .progres{font-weight:bold;color:var(--aksen)}
+  .biru{color:var(--utama);font-weight:bold}.oranye{color:var(--aksen);font-weight:bold}.hijau{color:var(--hijau);font-weight:bold}
+  @media(max-width:480px){body{font-size:18px}h1{font-size:1.4rem}button{width:100%}.baris button{width:auto}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Menjumlah dan Mengurangi Bilangan Rasional</h1>
+  <div>Matematika • MTs Kelas 7</div>
+</header>
+<main>
+
+<section aria-labelledby="tujuan">
+  <h2 id="tujuan">1. Tujuan Belajar</h2>
+  <p>Setelah belajar, kamu bisa:</p>
+  <ul>
+    <li>Menjelaskan arti bilangan rasional.</li>
+    <li>Menjumlah dan mengurangi pecahan dengan penyebut sama atau beda.</li>
+    <li>Menunjukkan hasilnya di garis bilangan.</li>
+    <li>Menyederhanakan hasil.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="pemantik">
+  <h2 id="pemantik">2. Pertanyaan Pemantik</h2>
+  <div class="kotak tanya">
+    Kamu punya <span class="frac"><span>1</span><span>2</span></span> botol air. Temanmu memberi
+    <span class="frac"><span>1</span><span>3</span></span> botol lagi.
+    Berapa botol air yang kamu punya sekarang?
+  </div>
+  <p>Coba tebak dulu. Lalu ikuti penjelasan di bawah.</p>
+</section>
+
+<section aria-labelledby="penjelasan">
+  <h2 id="penjelasan">3. Penjelasan Bertahap</h2>
+  <div class="progres" id="progres"></div>
+  <div class="kotak" id="isiLangkah" aria-live="polite"></div>
+  <button class="putih" id="btnKembali">Kembali</button>
+  <button id="btnLanjut">Lanjut</button>
+</section>
+
+<section aria-labelledby="visual">
+  <h2 id="visual">4. Coba Sendiri</h2>
+  <p>Geser slider. Lihat loncatan di garis bilangan.</p>
+  <div class="baris" role="group" aria-label="Pilih operasi">
+    <button id="opTambah" class="aktif">Tambah +</button>
+    <button id="opKurang" class="putih">Kurang −</button>
+  </div>
+  <div class="kontrol"><label for="n1">Pembilang pertama: <span id="vn1"></span></label><input type="range" id="n1" min="-5" max="5" value="1"></div>
+  <div class="kontrol"><label for="d1">Penyebut pertama: <span id="vd1"></span></label><input type="range" id="d1" min="2" max="6" value="2"></div>
+  <div class="kontrol"><label for="n2">Pembilang kedua: <span id="vn2"></span></label><input type="range" id="n2" min="-5" max="5" value="1"></div>
+  <div class="kontrol"><label for="d2">Penyebut kedua: <span id="vd2"></span></label><input type="range" id="d2" min="2" max="6" value="3"></div>
+
+  <svg id="garis" viewBox="0 0 360 150" role="img" aria-label="Garis bilangan dengan loncatan"></svg>
+  <p><span class="biru">Titik biru</span> = bilangan pertama.
+     <span class="oranye">Panah oranye</span> = loncatan.
+     <span class="hijau">Titik hijau</span> = hasil.</p>
+  <div class="kotak" id="langkahVis" aria-live="polite"></div>
+</section>
+
+<section aria-labelledby="contoh">
+  <h2 id="contoh">5. Contoh Soal dan Pembahasan</h2>
+
+  <div class="kotak">
+    <p class="tanya">Contoh 1. Hitung
+      <span class="frac"><span>1</span><span>2</span></span> +
+      <span class="frac"><span>1</span><span>3</span></span></p>
+    <details><summary>Lihat pembahasan</summary>
+      <p>Langkah 1. Penyebut 2 dan 3. KPK = 6.</p>
+      <p>Langkah 2. <span class="frac"><span>1</span><span>2</span></span> = <span class="frac"><span>3</span><span>6</span></span> dan
+        <span class="frac"><span>1</span><span>3</span></span> = <span class="frac"><span>2</span><span>6</span></span></p>
+      <p>Langkah 3. Jumlahkan pembilang: 3 + 2 = 5.</p>
+      <p class="hasil">Hasil: <span class="frac"><span>5</span><span>6</span></span> botol. (Sudah paling sederhana.)</p>
+    </details>
+  </div>
+
+  <div class="kotak">
+    <p class="tanya">Contoh 2. Hitung
+      <span class="frac"><span>3</span><span>4</span></span> −
+      <span class="frac"><span>5</span><span>6</span></span></p>
+    <details><summary>Lihat pembahasan</summary>
+      <p>Langkah 1. KPK dari 4 dan 6 adalah 12.</p>
+      <p>Langkah 2. <span class="frac"><span>3</span><span>4</span></span> = <span class="frac"><span>9</span><span>12</span></span> dan
+        <span class="frac"><span>5</span><span>6</span></span> = <span class="frac"><span>10</span><span>12</span></span></p>
+      <p>Langkah 3. Kurangkan: 9 − 10 = −1.</p>
+      <p class="hasil">Hasil: <span class="frac"><span>−1</span><span>12</span></span></p>
+      <p>Di garis bilangan, hasilnya ada di kiri nol.</p>
+    </details>
+  </div>
+
+  <div class="kotak">
+    <p class="tanya">Contoh 3. Pita Ani panjangnya
+      <span class="frac"><span>3</span><span>4</span></span> meter.
+      Ia memakai <span class="frac"><span>1</span><span>3</span></span> meter.
+      Berapa sisa pita?</p>
+    <details><summary>Lihat pembahasan</summary>
+      <p>Langkah 1. Model matematikanya:
+        <span class="frac"><span>3</span><span>4</span></span> −
+        <span class="frac"><span>1</span><span>3</span></span></p>
+      <p>Langkah 2. KPK dari 4 dan 3 adalah 12.</p>
+      <p>Langkah 3. <span class="frac"><span>9</span><span>12</span></span> −
+        <span class="frac"><span>4</span><span>12</span></span> =
+        <span class="frac"><span>5</span><span>12</span></span></p>
+      <p class="hasil">Sisa pita: <span class="frac"><span>5</span><span>12</span></span> meter.</p>
+    </details>
+  </div>
+</section>
+
+<section aria-labelledby="rangkuman">
+  <h2 id="rangkuman">6. Rangkuman</h2>
+  <ul>
+    <li>Bilangan rasional bisa ditulis sebagai a/b dengan b ≠ 0.</li>
+    <li>Penyebut sama: jumlahkan atau kurangkan pembilangnya saja.</li>
+    <li>Penyebut beda: samakan dulu dengan KPK.</li>
+    <li>Mengurangi sama dengan menambah lawannya.</li>
+    <li>Di garis bilangan: tambah ke kanan, kurang ke kiri.</li>
+    <li>Sederhanakan hasil dengan membagi pembilang dan penyebut dengan FPB.</li>
+  </ul>
+  <p><b>Semangat belajar!</b></p>
+</section>
+
+</main>
+
+<script>
+(function(){
+  function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=b;b=a%b;a=t}return a}
+  function lcm(a,b){return a*b/gcd(a,b)}
+  function F(n,d){return '<span class="frac"><span>'+String(n).replace('-','−')+'</span><span>'+d+'</span></span>'}
+
+  /* ===== Penjelasan bertahap ===== */
+  var langkah=[
+    '<b>Apa itu bilangan rasional?</b><p>Bilangan yang bisa ditulis sebagai '+F('a','b')+', dengan b tidak nol.</p><p>Contoh: '+F(1,2)+', '+F('−3',4)+', dan 5 (karena 5 = '+F(5,1)+').</p>',
+    '<b>Penyebut sama</b><p>Potongannya sama besar. Jadi tinggal hitung banyak potongan.</p><p>'+F(2,5)+' + '+F(1,5)+' = '+F(3,5)+'</p><p>Penyebut tetap. Pembilang dijumlah.</p>',
+    '<b>Penyebut beda</b><p>Potongannya tidak sama besar. Kita samakan dulu.</p><p>Cari KPK dari kedua penyebut. KPK dari 2 dan 3 adalah 6.</p><p>'+F(1,2)+' = '+F(3,6)+' dan '+F(1,3)+' = '+F(2,6)+'</p>',
+    '<b>Menjumlah</b><p>Setelah penyebut sama, jumlahkan pembilang.</p><p>'+F(3,6)+' + '+F(2,6)+' = '+F(5,6)+'</p><p>Jawaban pemantik: kamu punya '+F(5,6)+' botol.</p>',
+    '<b>Mengurangi</b><p>Mengurangi sama dengan menambah lawannya.</p><p>'+F(1,2)+' − '+F(3,4)+' = '+F(1,2)+' + '+F('−3',4)+'</p><p>Samakan penyebut: '+F(2,4)+' + '+F('−3',4)+' = '+F('−1',4)+'</p><p>Terakhir, sederhanakan hasil jika bisa.</p>'
+  ];
+  var i=0,isi=document.getElementById('isiLangkah'),pr=document.getElementById('progres'),bK=document.getElementById('btnKembali'),bL=document.getElementById('btnLanjut');
+  function tampil(){
+    isi.innerHTML=langkah[i];
+    pr.textContent='Langkah '+(i+1)+' dari '+langkah.length;
+    bK.disabled=i===0;
+    bL.disabled=i===langkah.length-1;
+    bL.textContent=i===langkah.length-1?'Selesai':'Lanjut';
+  }
+  bL.onclick=function(){if(i<langkah.length-1){i++;tampil()}};
+  bK.onclick=function(){if(i>0){i--;tampil()}};
+  tampil();
+
+  /* ===== Visualisasi interaktif ===== */
+  var op=1;
+  var el={n1:n1,d1:d1,n2:n2,d2:d2};
+  var svg=document.getElementById('garis'),lv=document.getElementById('langkahVis');
+  var bT=document.getElementById('opTambah'),bR=document.getElementById('opKurang');
+
+  function X(v){return 20+(v+5)/10*320}
+  function ns(tag,attr,txt){
+    var e=document.createElementNS('http://www.w3.org/2000/svg',tag);
+    for(var k in attr)e.setAttribute(k,attr[k]);
+    if(txt!==undefined)e.textContent=txt;
+    return e;
+  }
+
+  function gambar(){
+    var N1=+el.n1.value,D1=+el.d1.value,N2=+el.n2.value,D2=+el.d2.value;
+    document.getElementById('vn1').textContent=N1;
+    document.getElementById('vd1').textContent=D1;
+    document.getElementById('vn2').textContent=N2;
+    document.getElementById('vd2').textContent=D2;
+
+    var L=lcm(D1,D2),a=N1*(L/D1),b=N2*(L/D2),r=a+op*b;
+    var g=gcd(r,L)||1,rn=r/g,rd=L/g;
+    var v1=N1/D1,v2=op*N2/D2,vr=r/L;
+    var sim=(r===0)?'0':(rd===1?String(rn):F(rn,rd));
+    var simText=(r===0)?'0':(rd===1?String(rn).replace('-','−'):F(rn,rd));
+
+    /* gambar garis bilangan */
+    while(svg.firstChild)svg.removeChild(svg.firstChild);
+    var defs=ns('defs',{});
+    var mk=ns('marker',{id:'pnl',markerWidth:8,markerHeight:8,refX:6,refY:4,orient:'auto'});
+    mk.appendChild(ns('path',{d:'M0,0 L8,4 L0,8 z',fill:'#b3470a'}));
+    defs.appendChild(mk);svg.appendChild(defs);
+    svg.appendChild(ns('line',{x1:15,y1:100,x2:345,y2:100,stroke:'#0b1b33','stroke-width':3}));
+    for(var k=-5*L;k<=5*L;k++){
+      var xx=X(k/L),besar=(k%L===0);
+      if(besar||L<=12){
+        svg.appendChild(ns('line',{x1:xx,y1:besar?90:95,x2:xx,y2:105,stroke:'#0b1b33','stroke-width':besar?3:1.5}));
+      }
+      if(besar)svg.appendChild(ns('text',{x:xx,y:127,'text-anchor':'middle','font-size':13,'font-weight':'bold',fill:'#0b1b33'},String(k/L).replace('-','−')));
+    }
+    /* loncatan */
+    var x1=X(v1),x2=X(v1+v2);
+    if(Math.abs(x2-x1)>1){
+      var tinggi=Math.min(60,20+Math.abs(x2-x1)/3);
+      svg.appendChild(ns('path',{d:'M'+x1+',98 Q'+((x1+x2)/2)+','+(98-tinggi*1.6)+' '+(x2+(x2>x1?-4:4))+',96',fill:'none',stroke:'#b3470a','stroke-width':4,'marker-end':'url(#pnl)'}));
+    }
+    svg.appendChild(ns('circle',{cx:x1,cy:100,r:9,fill:'#0b3d91',stroke:'#fff','stroke-width':2}));
+    svg.appendChild(ns('circle',{cx:x2,cy:100,r:9,fill:'#0a6b2d',stroke:'#fff','stroke-width':2}));
+    svg.appendChild(ns('text',{x:x1,y:y_lbl(x1,x2,true),'text-anchor':'middle','font-size':13,'font-weight':'bold',fill:'#0b3d91'},'awal'));
+    svg.appendChild(ns('text',{x:x2,y:y_lbl(x1,x2,false),'text-anchor':'middle','font-size':13,'font-weight':'bold',fill:'#0a6b2d'},'hasil'));
+
+    /* langkah tertulis */
+    var tanda=op===1?'+':'−';
+    lv.innerHTML=
+      '<p><b>Soal:</b> '+F(N1,D1)+' '+tanda+' '+F(N2,D2)+'</p>'+
+      '<p><b>1.</b> KPK dari '+D1+' dan '+D2+' adalah <b>'+L+'</b>.</p>'+
+      '<p><b>2.</b> Samakan: '+F(a,L)+' '+tanda+' '+F(b,L)+'</p>'+
+      '<p><b>3.</b> Hitung pembilang: '+a+' '+tanda+' '+(b<0?'('+b+')':b)+' = '+r+'</p>'+
+      '<p><b>4.</b> Hasil: '+(r===0?'0':F(r,L))+
+        (g>1&&r!==0?' → disederhanakan (bagi '+g+'): '+simText:'')+'</p>'+
+      '<p class="hasil">Jawaban: '+simText+'</p>';
+  }
+  function y_lbl(x1,x2,awal){
+    if(Math.abs(x1-x2)<40) return awal?80:145;
+    return 145;
+  }
+  ['n1','d1','n2','d2'].forEach(function(k){el[k].addEventListener('input',gambar)});
+  bT.onclick=function(){op=1;bT.className='aktif';bR.className='putih';gambar()};
+  bR.onclick=function(){op=-1;bR.className='aktif';bT.className='putih';gambar()};
+  gambar();
+})();
+</script>
+</body>
+</html>
